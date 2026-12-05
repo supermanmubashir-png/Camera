@@ -1,64 +1,29 @@
 # Camera
 
-**Tagline:** Capture Beyond Limits.
-
-A mobile-first, Samsung One UI-inspired camera PWA built with vanilla HTML, CSS and JavaScript.
+A universal, mobile-first Camera PWA using vanilla HTML, CSS and JavaScript. Its layout follows the supplied whiteboard sketch: customisable top shortcut strip, large live viewfinder, gallery / shutter / custom action row, and a configurable mode strip.
 
 ## Files
+- `index.html` — app UI and logic
+- `manifest.json` — installable PWA metadata
+- `sw.js` — offline app-shell cache
+- `readme.md` — project notes
+- `icon.png` — simple camera glyph used by the app, manifest and shutter
 
-- \`index.html\` — camera interface and application logic
-- \`manifest.json\` — installable PWA metadata
-- \`sw.js\` — offline application-shell cache
-- \`readme.md\` — project documentation
-- \`icon.png\` — your app icon asset (referenced, not included)
+## Included workflows
+- Front/rear camera preview and photo capture
+- Video recording through MediaRecorder where supported
+- Local IndexedDB gallery, favourites, download and share
+- Zoom selector from 0.6x through 100x, pinch-independent slider and presets
+- Uses hardware zoom when the browser exposes it; digital crop is used beyond the available hardware range
+- Flash/torch, timer, grid, tap-to-focus request, filters and aspect-ratio preferences
+- Photo, Video, Portrait-style, Pro, Night, Panorama, Food, Burst, Single Take-style, Motion Photo-style, Slow Motion, Hyperlapse, Pro Video, Portrait Video, Dual Recording, Expert RAW-style, QR and document modes in a configurable mode list
+- Reorderable / hideable modes, configurable top shortcuts, themes, accent, button sizing and transparency
+- Settings export/import
 
-Add your own \`icon.png\` at the repository root. The manifest and HTML already reference it.
+## Compatibility and honesty
+Camera access requires HTTPS (or localhost) and user permission. Supported features vary by device, operating system and browser. This is a web app, not Samsung's native camera stack. A 100x control can digitally crop/enlarge on devices without a suitable telephoto lens; it cannot create genuine 100x optical detail. RAW, APV, true HDR processing, native stabilisation, multi-camera recording, night multi-frame stacking, panorama stitching and other manufacturer-specific processing are not guaranteed by browser APIs. Mode entries are selectable workflows or entry points, not proof of native hardware support.
 
-## Features in this first build
+Media stays in the browser's IndexedDB on the device unless the user downloads or shares it. Clearing site data may remove saved captures. Camera permission is requested only after pressing Start camera.
 
-- Live front/rear camera preview with permission handling
-- Photo capture using the active camera stream
-- Video recording where MediaRecorder is supported
-- Photo/video gallery stored in IndexedDB
-- Favorites, sharing and downloads
-- Basic photo adjustments and edited-copy saving
-- Photo aspect-ratio choices
-- Timer, grid, zoom controls and filters
-- Theme/accent customization and persistent settings
-- Settings import/export
-- QR scanning where BarcodeDetector is available
-- Basic document-capture entry point
-- Installable PWA shell and offline app loading
-
-## Run and install
-
-Deploy the repository using GitHub Pages or another HTTPS host. Camera access requires a secure context (HTTPS) or localhost. Open the deployed site in a supported browser and grant camera permission.
-
-On Android, use the browser's **Install app** or **Add to Home screen** option when available.
-
-## Browser and hardware notes
-
-This is a web application, not Samsung's native camera software. Actual camera resolution, zoom, torch, frame rates, stabilization, focus, exposure, HDR, RAW formats, simultaneous camera access and other advanced capabilities depend on the device and browser APIs.
-
-The first build implements working browser-supported capture and storage paths. Some requested Galaxy-style modes are interface selections or basic software-assisted placeholders until their specialized processing is implemented. Unsupported hardware features must not be interpreted as available just because a mode is listed.
-
-Captured media is stored in this browser's IndexedDB on this device. Clearing browser site data may remove it. Export important captures before clearing site data.
-
-## Privacy
-
-- Camera access starts only after the user presses **Start camera**.
-- The live stream is stopped when the page is closed.
-- Captures remain in local browser storage unless the user explicitly shares or downloads them.
-- Location metadata is not added by this first build.
-- No account or remote upload is required.
-
-## Current limitations
-
-- Panorama stitching, multi-frame night processing, true portrait segmentation, RAW capture, motion-photo pairing, single-take automation, dual-camera recording, hyperlapse timing, slow-motion capture controls, document edge detection, and full video editing are not yet implemented as native-quality workflows.
-- The document scanner currently provides a capture entry point; crop/perspective correction is planned.
-- Album creation currently provides a basic naming prompt; persistent album organization is planned.
-- Some advanced controls are intentionally reported as device/browser-dependent.
-
-## Tagline
-
-**Capture Beyond Limits.**
+## Deploy
+Publish the repository with GitHub Pages or another HTTPS host, open it in a supported browser, grant camera permission and optionally install it from the browser menu.
