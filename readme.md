@@ -1,29 +1,36 @@
 # Camera
 
-A universal, mobile-first Camera PWA using vanilla HTML, CSS and JavaScript. Its layout follows the supplied whiteboard sketch: customisable top shortcut strip, large live viewfinder, gallery / shutter / custom action row, and a configurable mode strip.
+A universal, mobile-first Camera PWA built with vanilla HTML, CSS and JavaScript. The camera screen follows the supplied whiteboard sketch: a large viewfinder, compact controls, customizable upper and lower shortcut strips, a central shutter using `icon.png`, and a small gallery shortcut.
 
 ## Files
 - `index.html` — app UI and logic
 - `manifest.json` — installable PWA metadata
 - `sw.js` — offline app-shell cache
 - `readme.md` — project notes
-- `icon.png` — simple camera glyph used by the app, manifest and shutter
+- `icon.png` — simple camera icon used by the app and manifest
 
-## Included workflows
-- Front/rear camera preview and photo capture
-- Video recording through MediaRecorder where supported
-- Local IndexedDB gallery, favourites, download and share
-- Zoom selector from 0.6x through 100x, pinch-independent slider and presets
-- Uses hardware zoom when the browser exposes it; digital crop is used beyond the available hardware range
-- Flash/torch, timer, grid, tap-to-focus request, filters and aspect-ratio preferences
-- Photo, Video, Portrait-style, Pro, Night, Panorama, Food, Burst, Single Take-style, Motion Photo-style, Slow Motion, Hyperlapse, Pro Video, Portrait Video, Dual Recording, Expert RAW-style, QR and document modes in a configurable mode list
-- Reorderable / hideable modes, configurable top shortcuts, themes, accent, button sizing and transparency
-- Settings export/import
+## Interface
+- No bottom navigation bar
+- Camera viewfinder takes priority; compact controls sit around it
+- Settings opens as a separate full-screen page with a back-to-camera control
+- Gallery opens as a separate full-screen page
+- Customizable/reorderable camera modes and upper shortcuts
+- Theme, accent, button sizing, transparency, grid and viewfinder preferences
 
-## Compatibility and honesty
-Camera access requires HTTPS (or localhost) and user permission. Supported features vary by device, operating system and browser. This is a web app, not Samsung's native camera stack. A 100x control can digitally crop/enlarge on devices without a suitable telephoto lens; it cannot create genuine 100x optical detail. RAW, APV, true HDR processing, native stabilisation, multi-camera recording, night multi-frame stacking, panorama stitching and other manufacturer-specific processing are not guaranteed by browser APIs. Mode entries are selectable workflows or entry points, not proof of native hardware support.
+## Camera features and modes
+Photo, Video, Portrait-style, Pro, Night, Panorama, Food, Burst, Single Take-style, Motion Photo-style, Slow Motion, Super Slow Motion, Hyperlapse, Pro Video, Portrait Video, Dual Recording, Director's View-style, Super Steady-style, HDR10+ video-style, Log video-style, Expert RAW-style, Virtual Aperture-style, Astrophoto-style, document scanning and QR scanning entry points.
 
-Media stays in the browser's IndexedDB on the device unless the user downloads or shares it. Clearing site data may remove saved captures. Camera permission is requested only after pressing Start camera.
+- Zoom selector up to 100x. The app uses hardware zoom if exposed by the browser, then digital crop for the remaining range.
+- Requests 60 FPS by default for the preview and video capture where supported. A 30 FPS and Auto option are available.
+- Flash/torch, timer, grid, tap-to-focus request, filters, exposure request and aspect-ratio preferences.
+- Local IndexedDB gallery, favourites, download, share and export/import settings.
+
+## Compatibility and limitations
+This is a universal PWA, not Samsung's native camera stack. The browser and phone determine available camera lenses, optical zoom, maximum resolution, frame rate, torch, focus, exposure and white-balance controls. A 60 FPS request is a target, not a guarantee: some cameras or browsers will provide 30 FPS or another supported rate. 100x zoom can be digital enlargement and cannot reproduce the detail of a true telephoto system.
+
+Samsung-specific computational photography such as true Expert RAW, multi-frame Nightography, native HDR10+, native Super Steady processing, simultaneous multi-camera recording, real Director's View, and manufacturer AI editing cannot be recreated identically through standard browser camera APIs. Mode entries are available as universal workflows/starting points, not a promise that every device supports the native Samsung implementation.
+
+Camera access requires HTTPS (or localhost) and user permission. Captures stay in browser storage on the device unless downloaded or shared. Clearing site data may remove them.
 
 ## Deploy
-Publish the repository with GitHub Pages or another HTTPS host, open it in a supported browser, grant camera permission and optionally install it from the browser menu.
+Publish with GitHub Pages or another HTTPS host, open in a supported browser, grant camera permission and optionally install from the browser menu.
