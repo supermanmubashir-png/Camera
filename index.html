@@ -72,7 +72,7 @@
  </section>
  <section class="page" id="galleryPage">
   <div class="pagehead"><button class="back" data-close="galleryPage">‹</button><h1>Gallery</h1><span style="margin-left:auto;color:#999;font-size:12px" id="galleryCount">0 items</span></div>
-  <div class="actions" style="margin-bottom:14px"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="photo">Photos</button><button class="chip" data-filter="video">Videos</button><button class="chip" id="exportGallery">Export all</button></div>
+  <div class="actions" style="margin-bottom:14px"><button class="chip active" data-gallery-filter="all">All</button><button class="chip" data-gallery-filter="photo">Photos</button><button class="chip" data-gallery-filter="video">Videos</button><button class="chip" id="exportGallery">Export all</button></div>
   <div class="gallery-grid" id="galleryGrid"></div>
  </section>
  <section class="page" id="proPage">
@@ -155,7 +155,7 @@ $('closeViewer').onclick=()=>{$('viewer').classList.remove('open');$('viewerMedi
 $('downloadItem').onclick=()=>{if(!activeItem)return;const u=URL.createObjectURL(activeItem.blob),a=document.createElement('a');a.href=u;a.download='camera-'+activeItem.id+(activeItem.type==='photo'?'.jpg':'.webm');a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 $('shareItem').onclick=async()=>{if(!activeItem)return;const file=new File([activeItem.blob],'camera-capture.'+(activeItem.type==='photo'?'jpg':'webm'),{type:activeItem.blob.type});if(navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]})}catch(e){}else toast('File sharing is not supported here')};
 $('deleteItem').onclick=async()=>{if(activeItem&&confirm('Delete this capture?')){await dbDelete(activeItem.id);activeItem=null;$('viewer').classList.remove('open');renderGallery()}};
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderGallery(b.dataset.filter)});
+document.querySelectorAll('[data-gallery-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-gallery-filter]').forEach(x=>x.classList.toggle('active',x===b));renderGallery(b.dataset.galleryFilter)});
 $('exportGallery').onclick=async()=>{const all=await dbAll();if(!all.length)return toast('Gallery is empty');for(const item of all){const u=URL.createObjectURL(item.blob),a=document.createElement('a');a.href=u;a.download='camera-'+item.id+(item.type==='photo'?'.jpg':'.webm');a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}};
 $('gridToggle').onchange=e=>$('grid').classList.toggle('on',e.target.checked);
 $('levelToggle').onchange=e=>$('level').classList.toggle('off',!e.target.checked);
@@ -166,7 +166,7 @@ $('timerSelect').onchange=()=>{$('timerBtn').textContent=Number($('timerSelect')
 $('ratioSelect').onchange=()=>$('ratioBtn').textContent=$('ratioSelect').value;
 $('stopCamera').onclick=stopCamera;
 $('resetSettings').onclick=()=>{localStorage.removeItem('camera-settings');location.reload()};
-$('requestMotion').onclick=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error('Permission denied')}orientationHandler=e=>{if(typeof e.gamma==='number')tilt=e.gamma};window.addEventListener('deviceorientation',orientationHandler);toast('Motion sensor enabled')}catch(e){toast('Motion sensor permission unavailable') }};
+$('requestMotion').onclick=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error('Permission denied')}orientationHandler=e=>{if(typeof e.gamma==='number'){tilt=e.gamma;$('level').style.transform='translate(-50%,-50%) rotate('+tilt+'deg)'}};window.addEventListener('deviceorientation',orientationHandler);toast('Motion sensor enabled')}catch(e){toast('Motion sensor permission unavailable') }};
 $('wakeToggle').onchange=async e=>{if(!('wakeLock'in navigator))return toast('Screen wake lock is not supported');try{if(e.target.checked)wakeLock=await navigator.wakeLock.request('screen');else if(wakeLock){await wakeLock.release();wakeLock=null}}catch(err){toast('Could not keep screen awake')}};
 $('mirrorToggle').onchange=e=>{const front=track?.getSettings?.().facingMode==='user';$('preview').classList.toggle('mirror',e.target.checked&&front)};
 $('watermarkToggle').checked=false;
